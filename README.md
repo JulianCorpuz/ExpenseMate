@@ -11,7 +11,7 @@
 [![Express](https://img.shields.io/badge/Express-4.18-000000?style=flat&logo=express)](https://expressjs.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8?style=flat&logo=tailwind-css)](https://tailwindcss.com/)
 
-[Live Demo](#) | [Documentation](#getting-started) | [Report Bug](#) | [Request Feature](#)
+[Live Demo](https://expensemate-902f3.web.app) | [Documentation](#getting-started) | [Deploy Guide](DEPLOY_LIVE.md) | [GitHub](https://github.com/JulianCorpuz/ExpenseMate)
 
 </div>
 
