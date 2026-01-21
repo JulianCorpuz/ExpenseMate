@@ -46,7 +46,7 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Health check endpoint
+// Public routes (no authentication required)
 app.get('/health', (req, res) => {
   res.status(200).json({
     success: true,
@@ -56,7 +56,16 @@ app.get('/health', (req, res) => {
   });
 });
 
-// API routes
+app.get('/api/health', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'API is running',
+    timestamp: new Date().toISOString(),
+    environment: process.env.NODE_ENV || 'development'
+  });
+});
+
+// API routes (authentication required)
 app.use('/api', expenseRoutes);
 
 // 404 handler
