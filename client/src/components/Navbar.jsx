@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { logoutUser } from '../services/authService';
 import { useAuth } from '../context/AuthContext';
 import { FiLogOut, FiMoon, FiSun } from 'react-icons/fi';
@@ -46,12 +46,12 @@ const Navbar = () => {
     <nav className="bg-white dark:bg-gray-800 shadow-md border-b border-gray-200 dark:border-gray-700">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <div className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
             <MdDashboard className="text-primary-600 text-2xl" />
             <h1 className="text-xl font-bold text-gray-900 dark:text-white">
               ExpenseMate
             </h1>
-          </div>
+          </Link>
 
           <div className="flex items-center gap-4">
             <div className="text-right hidden sm:block">

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { registerUser, signInWithGoogle } from '../services/authService';
 import { FcGoogle } from 'react-icons/fc';
 import { AiOutlineEye, AiOutlineEyeInvisible } from 'react-icons/ai';
+import { MdDashboard, MdHome } from 'react-icons/md';
 import toast from 'react-hot-toast';
 
 const Register = () => {
@@ -77,11 +78,26 @@ const Register = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-primary-100 dark:from-gray-900 dark:to-gray-800 px-4 py-12">
       <div className="max-w-md w-full">
+        {/* Home Button */}
+        <Link 
+          to="/" 
+          className="inline-flex items-center gap-2 mb-6 text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium transition-colors"
+        >
+          <MdHome className="text-xl" />
+          <span>Back to Home</span>
+        </Link>
+
         <div className="card">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <MdDashboard className="text-primary-600 text-3xl" />
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+                ExpenseMate
+              </h1>
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
               Create Account
-            </h1>
+            </h2>
             <p className="text-gray-600 dark:text-gray-400">
               Start tracking your expenses today
             </p>
