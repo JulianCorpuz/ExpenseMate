@@ -16,17 +16,17 @@ export default {
     },
     extend: {
       colors: {
-        primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
+        binance: {
+          bg: '#0B0E11',
+          card: '#1E2329',
+          hover: '#2B3139',
+          border: '#2B3139',
+          yellow: '#F0B90B',
+          'yellow-dark': '#C99C0A',
+          green: '#0ECB81',
+          red: '#F6465D',
+          gray: '#848E9C',
+          'gray-light': '#B7BDC6',
         },
       },
       fontFamily: {

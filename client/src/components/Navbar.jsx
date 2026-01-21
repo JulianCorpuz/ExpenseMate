@@ -43,41 +43,41 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="bg-white dark:bg-gray-800 shadow-md border-b border-gray-200 dark:border-gray-700">
+    <nav className="bg-binance-card border-b border-binance-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-            <MdDashboard className="text-primary-600 text-2xl" />
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+          <Link to={currentUser ? "/dashboard" : "/"} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+            <MdDashboard className="text-binance-yellow text-2xl" />
+            <h1 className="text-xl font-bold text-white">
               ExpenseMate
             </h1>
           </Link>
 
           <div className="flex items-center gap-4">
             <div className="text-right hidden sm:block">
-              <p className="text-sm font-medium text-gray-900 dark:text-white">
+              <p className="text-sm font-medium text-white">
                 {userData?.name || currentUser?.displayName || 'User'}
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">
+              <p className="text-xs text-binance-gray">
                 {currentUser?.email}
               </p>
             </div>
 
             <button
               onClick={toggleDarkMode}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+              className="p-2 rounded hover:bg-binance-hover transition-colors"
               aria-label="Toggle dark mode"
             >
               {darkMode ? (
-                <FiSun className="text-yellow-500" size={20} />
+                <FiSun className="text-binance-yellow" size={20} />
               ) : (
-                <FiMoon className="text-gray-600" size={20} />
+                <FiMoon className="text-binance-gray" size={20} />
               )}
             </button>
 
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-binance-red hover:opacity-80 text-white rounded transition-opacity"
             >
               <FiLogOut size={18} />
               <span className="hidden sm:inline">Logout</span>

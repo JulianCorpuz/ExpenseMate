@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { AiOutlineClose } from 'react-icons/ai';
 import { format } from 'date-fns';
 
-const CATEGORIES = [
+const EXPENSE_CATEGORIES = [
   'Food & Dining',
   'Transportation',
   'Shopping',
@@ -10,9 +10,16 @@ const CATEGORIES = [
   'Bills & Utilities',
   'Healthcare',
   'Education',
+  'Other'
+];
+
+const INCOME_CATEGORIES = [
   'Salary',
   'Freelance',
   'Investment',
+  'Business',
+  'Bonus',
+  'Gift',
   'Other'
 ];
 
@@ -53,23 +60,33 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
     }));
   };
 
+  const handleTypeChange = (newType) => {
+    setFormData(prev => ({
+      ...prev,
+      type: newType,
+      category: '' // Reset category when type changes
+    }));
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     onSubmit(formData);
   };
 
+  const categories = formData.type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white dark:bg-gray-800 rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+    <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50">
+      <div className="bg-binance-card border border-binance-border rounded max-w-md w-full max-h-[90vh] overflow-y-auto">
+        <div className="flex items-center justify-between p-6 border-b border-binance-border">
+          <h2 className="text-xl font-bold text-white">
             {expense ? 'Edit Transaction' : 'Add New Transaction'}
           </h2>
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+            className="text-binance-gray hover:text-white"
           >
             <AiOutlineClose size={24} />
           </button>
@@ -77,28 +94,28 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-xs uppercase font-medium text-binance-gray mb-2">
               Type
             </label>
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
-                onClick={() => setFormData(prev => ({ ...prev, type: 'expense' }))}
-                className={`py-2 px-4 rounded-lg font-medium transition-colors ${
+                onClick={() => handleTypeChange('expense')}
+                className={`py-2 px-4 rounded font-medium transition-colors ${
                   formData.type === 'expense'
-                    ? 'bg-red-600 text-white'
-                    : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                    ? 'bg-binance-red text-white'
+                    : 'bg-binance-hover text-binance-gray'
                 }`}
               >
                 Expense
               </button>
               <button
                 type="button"
-                onClick={() => setFormData(prev => ({ ...prev, type: 'income' }))}
-                className={`py-2 px-4 rounded-lg font-medium transition-colors ${
+                onClick={() => handleTypeChange('income')}
+                className={`py-2 px-4 rounded font-medium transition-colors ${
                   formData.type === 'income'
-                    ? 'bg-green-600 text-white'
-                    : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                    ? 'bg-binance-green text-white'
+                    : 'bg-binance-hover text-binance-gray'
                 }`}
               >
                 Income
@@ -107,7 +124,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
           </div>
 
           <div>
-            <label htmlFor="amount" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label htmlFor="amount" className="block text-xs uppercase font-medium text-binance-gray mb-2">
               Amount *
             </label>
             <input
@@ -125,7 +142,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
           </div>
 
           <div>
-            <label htmlFor="category" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label htmlFor="category" className="block text-xs uppercase font-medium text-binance-gray mb-2">
               Category *
             </label>
             <select
@@ -137,7 +154,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
               className="input-field"
             >
               <option value="">Select a category</option>
-              {CATEGORIES.map((cat) => (
+              {categories.map((cat) => (
                 <option key={cat} value={cat}>
                   {cat}
                 </option>
@@ -146,7 +163,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
           </div>
 
           <div>
-            <label htmlFor="date" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label htmlFor="date" className="block text-xs uppercase font-medium text-binance-gray mb-2">
               Date *
             </label>
             <input
@@ -162,7 +179,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
           </div>
 
           <div>
-            <label htmlFor="note" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label htmlFor="note" className="block text-xs uppercase font-medium text-binance-gray mb-2">
               Note
             </label>
             <textarea

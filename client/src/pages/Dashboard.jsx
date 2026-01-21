@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import ExpenseModal from '../components/ExpenseModal';
 import ExpenseItem from '../components/ExpenseItem';
+import ExpenseCharts from '../components/ExpenseCharts';
 import { useAuth } from '../context/AuthContext';
 import { 
   getExpenses, 
@@ -12,7 +13,7 @@ import {
 } from '../services/expenseService';
 import toast from 'react-hot-toast';
 import { AiOutlinePlus, AiOutlineFilter } from 'react-icons/ai';
-import { format, startOfMonth, endOfMonth } from 'date-fns';
+import { format, startOfMonth, endOfMonth, startOfWeek, endOfWeek, startOfDay, endOfDay, startOfYear, endOfYear } from 'date-fns';
 
 const Dashboard = () => {
   const { userData, currentUser } = useAuth();
@@ -26,6 +27,7 @@ const Dashboard = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingExpense, setEditingExpense] = useState(null);
   const [modalLoading, setModalLoading] = useState(false);
+  const [timePeriod, setTimePeriod] = useState('month'); // daily, weekly, monthly, yearly
   const [filters, setFilters] = useState({
     startDate: format(startOfMonth(new Date()), 'yyyy-MM-dd'),
     endDate: format(endOfMonth(new Date()), 'yyyy-MM-dd'),
@@ -33,6 +35,40 @@ const Dashboard = () => {
     type: ''
   });
   const [showFilters, setShowFilters] = useState(false);
+
+  // Update date range when time period changes
+  useEffect(() => {
+    const now = new Date();
+    let startDate, endDate;
+
+    switch (timePeriod) {
+      case 'daily':
+        startDate = startOfDay(now);
+        endDate = endOfDay(now);
+        break;
+      case 'weekly':
+        startDate = startOfWeek(now);
+        endDate = endOfWeek(now);
+        break;
+      case 'monthly':
+        startDate = startOfMonth(now);
+        endDate = endOfMonth(now);
+        break;
+      case 'yearly':
+        startDate = startOfYear(now);
+        endDate = endOfYear(now);
+        break;
+      default:
+        startDate = startOfMonth(now);
+        endDate = endOfMonth(now);
+    }
+
+    setFilters(prev => ({
+      ...prev,
+      startDate: format(startDate, 'yyyy-MM-dd'),
+      endDate: format(endDate, 'yyyy-MM-dd')
+    }));
+  }, [timePeriod]);
 
   useEffect(() => {
     fetchData();
@@ -140,16 +176,16 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-binance-bg">
       <Navbar />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            <h2 className="text-3xl font-bold text-white mb-2">
               Welcome back, {userData?.name || currentUser?.displayName || 'User'}!
             </h2>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-binance-gray">
               Here's your financial overview
             </p>
           </div>
@@ -162,42 +198,67 @@ const Dashboard = () => {
           </button>
         </div>
 
+        {/* Time Period Selector */}
+        <div className="flex gap-2 mb-6 overflow-x-auto">
+          {['daily', 'weekly', 'monthly', 'yearly'].map((period) => (
+            <button
+              key={period}
+              onClick={() => setTimePeriod(period)}
+              className={`px-4 py-2 rounded font-medium transition-colors whitespace-nowrap ${
+                timePeriod === period
+                  ? 'bg-binance-yellow text-black'
+                  : 'bg-binance-card text-binance-gray hover:bg-binance-hover border border-binance-border'
+              }`}
+            >
+              {period.charAt(0).toUpperCase() + period.slice(1)}
+            </button>
+          ))}
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
-          <div className="card">
-            <h3 className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">
+          <div className="card border-l-4 border-binance-green">
+            <h3 className="text-xs uppercase font-medium text-binance-gray mb-2">
               Total Income
             </h3>
-            <p className="text-2xl sm:text-3xl font-bold text-green-600 dark:text-green-400">
+            <p className="text-2xl sm:text-3xl font-bold text-binance-green">
               ${summary.totalIncome.toFixed(2)}
             </p>
           </div>
 
-          <div className="card">
-            <h3 className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">
+          <div className="card border-l-4 border-binance-red">
+            <h3 className="text-xs uppercase font-medium text-binance-gray mb-2">
               Total Expenses
             </h3>
-            <p className="text-2xl sm:text-3xl font-bold text-red-600 dark:text-red-400">
+            <p className="text-2xl sm:text-3xl font-bold text-binance-red">
               ${summary.totalExpenses.toFixed(2)}
             </p>
           </div>
 
-          <div className="card">
-            <h3 className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">
+          <div className={`card border-l-4 ${summary.balance >= 0 ? 'border-binance-yellow' : 'border-binance-red'}`}>
+            <h3 className="text-xs uppercase font-medium text-binance-gray mb-2">
               Balance
             </h3>
             <p className={`text-2xl sm:text-3xl font-bold ${
               summary.balance >= 0 
-                ? 'text-green-600 dark:text-green-400' 
-                : 'text-red-600 dark:text-red-400'
+                ? 'text-binance-yellow' 
+                : 'text-binance-red'
             }`}>
               ${summary.balance.toFixed(2)}
             </p>
           </div>
         </div>
 
+        {/* Visual Insights Charts */}
+        {expenses.length > 0 && (
+          <div className="mb-6">
+            <h2 className="text-xl font-semibold text-white mb-4">Visual Insights</h2>
+            <ExpenseCharts expenses={expenses} />
+          </div>
+        )}
+
         <div className="card mb-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mb-4">
-            <h2 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white">
+            <h2 className="text-lg sm:text-xl font-semibold text-white">
               Recent Transactions
             </h2>
             <button
@@ -210,10 +271,10 @@ const Dashboard = () => {
           </div>
 
           {showFilters && (
-            <div className="mb-6 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+            <div className="mb-6 p-4 bg-binance-hover rounded">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-xs uppercase font-medium text-binance-gray mb-2">
                     Start Date
                   </label>
                   <input
@@ -225,7 +286,7 @@ const Dashboard = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-xs uppercase font-medium text-binance-gray mb-2">
                     End Date
                   </label>
                   <input
@@ -237,7 +298,7 @@ const Dashboard = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-xs uppercase font-medium text-binance-gray mb-2">
                     Category
                   </label>
                   <select
@@ -261,7 +322,7 @@ const Dashboard = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-xs uppercase font-medium text-binance-gray mb-2">
                     Type
                   </label>
                   <select
@@ -278,7 +339,7 @@ const Dashboard = () => {
               </div>
               <button
                 onClick={resetFilters}
-                className="mt-4 text-sm text-primary-600 hover:text-primary-700 dark:text-primary-400"
+                className="mt-4 text-sm text-binance-yellow hover:text-binance-yellow-dark"
               >
                 Reset Filters
               </button>
@@ -287,7 +348,7 @@ const Dashboard = () => {
 
           {loading ? (
             <div className="text-center py-12">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-binance-yellow mx-auto"></div>
             </div>
           ) : expenses.length > 0 ? (
             <div className="space-y-3">
@@ -302,7 +363,7 @@ const Dashboard = () => {
             </div>
           ) : (
             <div className="text-center py-12">
-              <p className="text-gray-500 dark:text-gray-400 mb-4">
+              <p className="text-binance-gray mb-4">
                 No transactions found. Start by adding your first transaction!
               </p>
               <button
