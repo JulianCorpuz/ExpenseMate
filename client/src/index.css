@@ -22,6 +22,6 @@
   }
   
   .card {
-    @apply bg-binance-card rounded border border-binance-border p-6;
+    @apply bg-binance-card rounded border border-binance-border p-6 text-white;
   }
 }

@@ -79,22 +79,22 @@ const Login = () => {
         <div className="card">
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-2 mb-4">
-              <MdDashboard className="text-primary-600 text-3xl" />
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+              <MdDashboard className="text-binance-yellow text-3xl" />
+              <h1 className="text-3xl font-bold text-white">
                 ExpenseMate
               </h1>
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+            <h2 className="text-2xl font-bold text-white mb-2">
               Welcome Back
             </h2>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-binance-gray">
               Sign in to your ExpenseMate account
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label htmlFor="email" className="block text-sm font-medium text-white mb-2">
                 Email Address
               </label>
               <input
@@ -110,7 +110,7 @@ const Login = () => {
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label htmlFor="password" className="block text-sm font-medium text-white mb-2">
                 Password
               </label>
               <div className="relative">
@@ -127,7 +127,7 @@ const Login = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-binance-gray hover:text-white"
                 >
                   {showPassword ? (
                     <AiOutlineEyeInvisible size={20} />

@@ -121,7 +121,7 @@ const Profile = () => {
                 value={profileData.name}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 bg-binance-dark border border-binance-border rounded-lg text-white placeholder-binance-gray focus:outline-none focus:border-binance-yellow transition-colors"
+                className="w-full px-4 py-3 bg-[#1a1a1a] border border-binance-border rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-binance-yellow transition-colors"
                 placeholder="Enter your full name"
               />
             </div>
@@ -158,7 +158,7 @@ const Profile = () => {
                 name="phone"
                 value={profileData.phone}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-binance-dark border border-binance-border rounded-lg text-white placeholder-binance-gray focus:outline-none focus:border-binance-yellow transition-colors"
+                className="w-full px-4 py-3 bg-[#1a1a1a] border border-binance-border rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-binance-yellow transition-colors"
                 placeholder="+1 (555) 123-4567"
               />
             </div>
@@ -175,7 +175,7 @@ const Profile = () => {
                 value={profileData.address}
                 onChange={handleChange}
                 rows={3}
-                className="w-full px-4 py-3 bg-binance-dark border border-binance-border rounded-lg text-white placeholder-binance-gray focus:outline-none focus:border-binance-yellow transition-colors resize-none"
+                className="w-full px-4 py-3 bg-[#1a1a1a] border border-binance-border rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-binance-yellow transition-colors resize-none"
                 placeholder="Enter your address"
               />
             </div>
@@ -192,7 +192,8 @@ const Profile = () => {
                 name="dateOfBirth"
                 value={profileData.dateOfBirth}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-binance-dark border border-binance-border rounded-lg text-white focus:outline-none focus:border-binance-yellow transition-colors"
+                className="w-full px-4 py-3 bg-[#1a1a1a] border border-binance-border rounded-lg text-white focus:outline-none focus:border-binance-yellow transition-colors [color-scheme:dark]"
+                style={{ colorScheme: 'dark' }}
               />
             </div>
 

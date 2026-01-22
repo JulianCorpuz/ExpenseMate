@@ -56,7 +56,8 @@ const Navbar = () => {
           <div className="flex items-center gap-4">
             <Link
               to="/profile"
-              className="flex items-center gap-2 px-3 py-2 rounded hover:bg-binance-hover transition-colors"
+              className="flex items-center gap-2 px-3 py-2 rounded hover:bg-binance-hover transition-colors cursor-pointer"
+              title="View Profile"
             >
               <div className="text-right hidden sm:block">
                 <p className="text-sm font-medium text-white">
@@ -66,7 +67,7 @@ const Navbar = () => {
                   {currentUser?.email}
                 </p>
               </div>
-              <div className="w-10 h-10 rounded-full bg-binance-yellow flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full bg-binance-yellow flex items-center justify-center flex-shrink-0">
                 <FiUser className="text-binance-dark" size={20} />
               </div>
             </Link>
