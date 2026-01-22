@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { logoutUser } from '../services/authService';
 import { useAuth } from '../context/AuthContext';
-import { FiLogOut, FiMoon, FiSun } from 'react-icons/fi';
+import { FiLogOut, FiMoon, FiSun, FiUser } from 'react-icons/fi';
 import { MdDashboard } from 'react-icons/md';
 import toast from 'react-hot-toast';
 import { useState, useEffect } from 'react';
@@ -54,14 +54,22 @@ const Navbar = () => {
           </Link>
 
           <div className="flex items-center gap-4">
-            <div className="text-right hidden sm:block">
-              <p className="text-sm font-medium text-white">
-                {userData?.name || currentUser?.displayName || 'User'}
-              </p>
-              <p className="text-xs text-binance-gray">
-                {currentUser?.email}
-              </p>
-            </div>
+            <Link
+              to="/profile"
+              className="flex items-center gap-2 px-3 py-2 rounded hover:bg-binance-hover transition-colors"
+            >
+              <div className="text-right hidden sm:block">
+                <p className="text-sm font-medium text-white">
+                  {userData?.name || currentUser?.displayName || 'User'}
+                </p>
+                <p className="text-xs text-binance-gray">
+                  {currentUser?.email}
+                </p>
+              </div>
+              <div className="w-10 h-10 rounded-full bg-binance-yellow flex items-center justify-center">
+                <FiUser className="text-binance-dark" size={20} />
+              </div>
+            </Link>
 
             <button
               onClick={toggleDarkMode}
