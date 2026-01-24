@@ -8,16 +8,11 @@ export const getExpenses = async (req, res) => {
     const userId = req.user.uid;
     const { startDate, endDate, category, type } = req.query;
 
-    console.log('📋 Fetching expenses for user:', userId);
-    console.log('Filters:', { startDate, endDate, category, type });
-
     // Simplified query - just get all expenses for this user
     // No date filters to avoid index requirements
     let query = db.collection('expenses').where('userId', '==', userId);
 
-    console.log('⏳ Executing Firestore query...');
     const snapshot = await query.get();
-    console.log('📦 Firestore returned', snapshot.size, 'documents');
     
     let expenses = [];
 
@@ -28,24 +23,18 @@ export const getExpenses = async (req, res) => {
       });
     });
 
-    console.log('📝 Raw expenses:', JSON.stringify(expenses, null, 2));
-
     // Apply filters in memory after fetching
     if (startDate) {
       expenses = expenses.filter(e => e.date >= startDate);
-      console.log('After startDate filter:', expenses.length);
     }
     if (endDate) {
       expenses = expenses.filter(e => e.date <= endDate);
-      console.log('After endDate filter:', expenses.length);
     }
     if (category) {
       expenses = expenses.filter(e => e.category === category);
-      console.log('After category filter:', expenses.length);
     }
     if (type) {
       expenses = expenses.filter(e => e.type === type);
-      console.log('After type filter:', expenses.length);
     }
 
     // Sort by date descending in memory
@@ -53,8 +42,6 @@ export const getExpenses = async (req, res) => {
       if (!a.date || !b.date) return 0;
       return b.date.localeCompare(a.date);
     });
-
-    console.log('✅ Returning', expenses.length, 'expenses after filtering and sorting');
 
     res.status(200).json({
       success: true,

@@ -6,7 +6,6 @@ import { db, auth } from '../config/firebase.js';
 export const getUserProfile = async (req, res) => {
   try {
     const userId = req.user.uid;
-    console.log('📋 Fetching profile for user:', userId);
 
     const userDoc = await db.collection('users').doc(userId).get();
 
@@ -18,7 +17,6 @@ export const getUserProfile = async (req, res) => {
     }
 
     const userData = userDoc.data();
-    console.log('✅ Profile fetched successfully');
 
     res.status(200).json({
       success: true,
@@ -41,8 +39,6 @@ export const updateUserProfile = async (req, res) => {
   try {
     const userId = req.user.uid;
     const { name, phone, address, dateOfBirth } = req.body;
-    
-    console.log('📝 Updating profile for user:', userId);
 
     // Validate required fields
     if (!name || name.trim() === '') {
@@ -70,24 +66,20 @@ export const updateUserProfile = async (req, res) => {
     }
 
     // Update user document in Firestore
-    await db.collection('users').doc(userId).update(updateData);
+    await db.collection('users').doc(userId).set(updateData, { merge: true });
 
     // Update Firebase Auth display name if name changed
     try {
       await auth.updateUser(userId, {
         displayName: name.trim()
       });
-      console.log('✅ Firebase Auth display name updated');
     } catch (authError) {
-      console.warn('⚠️ Could not update Auth display name:', authError.message);
       // Continue even if auth update fails
     }
 
     // Fetch updated user data
     const updatedUserDoc = await db.collection('users').doc(userId).get();
     const updatedUserData = updatedUserDoc.data();
-
-    console.log('✅ Profile updated successfully');
 
     res.status(200).json({
       success: true,
