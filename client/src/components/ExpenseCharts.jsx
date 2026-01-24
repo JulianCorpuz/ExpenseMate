@@ -40,8 +40,8 @@ const ExpenseCharts = ({ expenses }) => {
   const CustomTooltip = ({ active, payload }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-binance-card border border-binance-border p-3 rounded">
-          <p className="text-white font-semibold">{payload[0].name}</p>
+        <div className="bg-white dark:bg-binance-card border border-gray-200 dark:border-binance-border p-3 rounded shadow-lg">
+          <p className="text-gray-900 dark:text-white font-semibold">{payload[0].name}</p>
           <p className="text-binance-yellow">${payload[0].value.toFixed(2)}</p>
         </div>
       );
@@ -53,7 +53,7 @@ const ExpenseCharts = ({ expenses }) => {
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* Income vs Expense Chart */}
       <div className="card">
-        <h3 className="text-lg font-semibold text-white mb-4">Income vs Expenses</h3>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Income vs Expenses</h3>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={typeComparison}>
             <CartesianGrid strokeDasharray="3 3" stroke="#2B3139" />
@@ -67,7 +67,7 @@ const ExpenseCharts = ({ expenses }) => {
 
       {/* Expense Categories Pie Chart */}
       <div className="card">
-        <h3 className="text-lg font-semibold text-white mb-4">Expenses by Category</h3>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Expenses by Category</h3>
         {categoryData.length > 0 ? (
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
@@ -89,7 +89,7 @@ const ExpenseCharts = ({ expenses }) => {
             </PieChart>
           </ResponsiveContainer>
         ) : (
-          <div className="h-[300px] flex items-center justify-center text-binance-gray">
+          <div className="h-[300px] flex items-center justify-center text-gray-500 dark:text-binance-gray">
             No expense data to display
           </div>
         )}

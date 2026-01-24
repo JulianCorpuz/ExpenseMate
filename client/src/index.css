@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-binance-bg text-white;
+    @apply bg-white text-gray-900 dark:bg-binance-bg dark:text-white transition-colors duration-300;
   }
 }
 
@@ -14,14 +14,14 @@
   }
   
   .btn-secondary {
-    @apply bg-binance-card hover:bg-binance-hover text-white font-medium py-2 px-4 rounded border border-binance-border transition-colors duration-200;
+    @apply bg-white dark:bg-binance-card hover:bg-gray-100 dark:hover:bg-binance-hover text-gray-900 dark:text-white font-medium py-2 px-4 rounded border border-gray-300 dark:border-binance-border transition-colors duration-200;
   }
   
   .input-field {
-    @apply w-full px-4 py-2 border border-binance-border rounded bg-binance-card text-white placeholder-binance-gray focus:ring-2 focus:ring-binance-yellow focus:border-binance-yellow;
+    @apply w-full px-4 py-2 border border-gray-300 dark:border-binance-border rounded bg-white dark:bg-binance-card text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-binance-gray focus:ring-2 focus:ring-binance-yellow focus:border-binance-yellow transition-colors duration-200;
   }
   
   .card {
-    @apply bg-binance-card rounded border border-binance-border p-6 text-white;
+    @apply bg-white dark:bg-binance-card rounded border border-gray-200 dark:border-binance-border p-6 text-gray-900 dark:text-white shadow-md dark:shadow-none transition-all duration-200;
   }
 }

@@ -87,7 +87,7 @@ const Profile = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-binance-dark">
+      <div className="min-h-screen bg-gray-50 dark:bg-binance-dark transition-colors duration-200">
         <Navbar />
         <div className="flex justify-center items-center h-[calc(100vh-64px)]">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-binance-yellow"></div>
@@ -97,20 +97,20 @@ const Profile = () => {
   }
 
   return (
-    <div className="min-h-screen bg-binance-dark">
+    <div className="min-h-screen bg-gray-50 dark:bg-binance-dark transition-colors duration-200">
       <Navbar />
       
       <div className="max-w-4xl mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">Profile Settings</h1>
-          <p className="text-binance-gray">Manage your account information</p>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Profile Settings</h1>
+          <p className="text-gray-500 dark:text-binance-gray">Manage your account information</p>
         </div>
 
-        <div className="bg-binance-card rounded-lg border border-binance-border p-6 md:p-8">
+        <div className="bg-white dark:bg-binance-card rounded-lg border border-gray-200 dark:border-binance-border p-6 md:p-8">
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Name */}
             <div>
-              <label htmlFor="name" className="flex items-center gap-2 text-sm font-medium text-white mb-2">
+              <label htmlFor="name" className="flex items-center gap-2 text-sm font-medium text-gray-900 dark:text-white mb-2">
                 <FiUser className="text-binance-yellow" />
                 Full Name *
               </label>
@@ -121,14 +121,14 @@ const Profile = () => {
                 value={profileData.name}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 bg-[#1a1a1a] border border-binance-border rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-binance-yellow transition-colors"
+                className="w-full px-4 py-3 bg-white dark:bg-[#1a1a1a] border border-gray-300 dark:border-binance-border rounded-lg text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-binance-yellow transition-colors"
                 placeholder="Enter your full name"
               />
             </div>
 
             {/* Email (Read-only) */}
             <div>
-              <label htmlFor="email" className="flex items-center gap-2 text-sm font-medium text-white mb-2">
+              <label htmlFor="email" className="flex items-center gap-2 text-sm font-medium text-gray-900 dark:text-white mb-2">
                 <FiMail className="text-binance-yellow" />
                 Email Address
               </label>
@@ -138,17 +138,17 @@ const Profile = () => {
                 name="email"
                 value={profileData.email}
                 disabled
-                className="w-full px-4 py-3 bg-binance-hover border border-binance-border rounded-lg text-binance-gray cursor-not-allowed"
+                className="w-full px-4 py-3 bg-gray-100 dark:bg-binance-hover border border-gray-300 dark:border-binance-border rounded-lg text-gray-500 dark:text-binance-gray cursor-not-allowed"
                 placeholder="your.email@example.com"
               />
-              <p className="text-xs text-binance-gray mt-1">
+              <p className="text-xs text-gray-500 dark:text-binance-gray mt-1">
                 Email cannot be changed
               </p>
             </div>
 
             {/* Phone */}
             <div>
-              <label htmlFor="phone" className="flex items-center gap-2 text-sm font-medium text-white mb-2">
+              <label htmlFor="phone" className="flex items-center gap-2 text-sm font-medium text-gray-900 dark:text-white mb-2">
                 <FiPhone className="text-binance-yellow" />
                 Phone Number
               </label>
@@ -158,14 +158,14 @@ const Profile = () => {
                 name="phone"
                 value={profileData.phone}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-[#1a1a1a] border border-binance-border rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-binance-yellow transition-colors"
+                className="w-full px-4 py-3 bg-white dark:bg-[#1a1a1a] border border-gray-300 dark:border-binance-border rounded-lg text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-binance-yellow transition-colors"
                 placeholder="+1 (555) 123-4567"
               />
             </div>
 
             {/* Address */}
             <div>
-              <label htmlFor="address" className="flex items-center gap-2 text-sm font-medium text-white mb-2">
+              <label htmlFor="address" className="flex items-center gap-2 text-sm font-medium text-gray-900 dark:text-white mb-2">
                 <FiMapPin className="text-binance-yellow" />
                 Address
               </label>
@@ -175,14 +175,14 @@ const Profile = () => {
                 value={profileData.address}
                 onChange={handleChange}
                 rows={3}
-                className="w-full px-4 py-3 bg-[#1a1a1a] border border-binance-border rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-binance-yellow transition-colors resize-none"
+                className="w-full px-4 py-3 bg-white dark:bg-[#1a1a1a] border border-gray-300 dark:border-binance-border rounded-lg text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-binance-yellow transition-colors resize-none"
                 placeholder="Enter your address"
               />
             </div>
 
             {/* Date of Birth */}
             <div>
-              <label htmlFor="dateOfBirth" className="flex items-center gap-2 text-sm font-medium text-white mb-2">
+              <label htmlFor="dateOfBirth" className="flex items-center gap-2 text-sm font-medium text-gray-900 dark:text-white mb-2">
                 <FiCalendar className="text-binance-yellow" />
                 Date of Birth
               </label>
@@ -192,8 +192,7 @@ const Profile = () => {
                 name="dateOfBirth"
                 value={profileData.dateOfBirth}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-[#1a1a1a] border border-binance-border rounded-lg text-white focus:outline-none focus:border-binance-yellow transition-colors [color-scheme:dark]"
-                style={{ colorScheme: 'dark' }}
+                className="w-full px-4 py-3 bg-white dark:bg-[#1a1a1a] border border-gray-300 dark:border-binance-border rounded-lg text-gray-900 dark:text-white focus:outline-none focus:border-binance-yellow transition-colors dark:[color-scheme:dark]"
               />
             </div>
 
@@ -212,7 +211,7 @@ const Profile = () => {
                 type="button"
                 onClick={fetchProfile}
                 disabled={saving}
-                className="px-6 py-3 bg-binance-hover hover:bg-opacity-80 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-6 py-3 bg-gray-200 dark:bg-binance-hover hover:bg-gray-300 dark:hover:bg-opacity-80 text-gray-900 dark:text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Reset
               </button>

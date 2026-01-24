@@ -43,12 +43,12 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="bg-binance-card border-b border-binance-border">
+    <nav className="bg-white dark:bg-binance-card border-b border-gray-200 dark:border-binance-border transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link to={currentUser ? "/dashboard" : "/"} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
             <MdDashboard className="text-binance-yellow text-2xl" />
-            <h1 className="text-xl font-bold text-white">
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white">
               ExpenseMate
             </h1>
           </Link>
@@ -56,14 +56,14 @@ const Navbar = () => {
           <div className="flex items-center gap-4">
             <Link
               to="/profile"
-              className="flex items-center gap-2 px-3 py-2 rounded hover:bg-binance-hover transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-binance-hover transition-colors cursor-pointer"
               title="View Profile"
             >
               <div className="text-right hidden sm:block">
-                <p className="text-sm font-medium text-white">
+                <p className="text-sm font-medium text-gray-900 dark:text-white">
                   {userData?.name || currentUser?.displayName || 'User'}
                 </p>
-                <p className="text-xs text-binance-gray">
+                <p className="text-xs text-gray-500 dark:text-binance-gray">
                   {currentUser?.email}
                 </p>
               </div>
@@ -74,13 +74,13 @@ const Navbar = () => {
 
             <button
               onClick={toggleDarkMode}
-              className="p-2 rounded hover:bg-binance-hover transition-colors"
+              className="p-2 rounded hover:bg-gray-100 dark:hover:bg-binance-hover transition-colors"
               aria-label="Toggle dark mode"
             >
               {darkMode ? (
                 <FiSun className="text-binance-yellow" size={20} />
               ) : (
-                <FiMoon className="text-binance-gray" size={20} />
+                <FiMoon className="text-gray-600 dark:text-binance-gray" size={20} />
               )}
             </button>
 

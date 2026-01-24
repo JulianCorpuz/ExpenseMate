@@ -79,14 +79,14 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50">
-      <div className="bg-binance-card border border-binance-border rounded max-w-md w-full max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between p-6 border-b border-binance-border">
-          <h2 className="text-xl font-bold text-white">
+      <div className="bg-white dark:bg-binance-card border border-gray-300 dark:border-binance-border rounded max-w-md w-full max-h-[90vh] overflow-y-auto">
+        <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-binance-border">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white">
             {expense ? 'Edit Transaction' : 'Add New Transaction'}
           </h2>
           <button
             onClick={onClose}
-            className="text-binance-gray hover:text-white"
+            className="text-gray-500 dark:text-binance-gray hover:text-gray-900 dark:hover:text-white"
           >
             <AiOutlineClose size={24} />
           </button>
@@ -94,7 +94,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
-            <label className="block text-xs uppercase font-medium text-binance-gray mb-2">
+            <label className="block text-xs uppercase font-medium text-gray-600 dark:text-binance-gray mb-2">
               Type
             </label>
             <div className="grid grid-cols-2 gap-3">
@@ -104,7 +104,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
                 className={`py-2 px-4 rounded font-medium transition-colors ${
                   formData.type === 'expense'
                     ? 'bg-binance-red text-white'
-                    : 'bg-binance-hover text-binance-gray'
+                    : 'bg-gray-200 dark:bg-binance-hover text-gray-600 dark:text-binance-gray'
                 }`}
               >
                 Expense
@@ -115,7 +115,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
                 className={`py-2 px-4 rounded font-medium transition-colors ${
                   formData.type === 'income'
                     ? 'bg-binance-green text-white'
-                    : 'bg-binance-hover text-binance-gray'
+                    : 'bg-gray-200 dark:bg-binance-hover text-gray-600 dark:text-binance-gray'
                 }`}
               >
                 Income
@@ -124,7 +124,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
           </div>
 
           <div>
-            <label htmlFor="amount" className="block text-xs uppercase font-medium text-binance-gray mb-2">
+            <label htmlFor="amount" className="block text-xs uppercase font-medium text-gray-600 dark:text-binance-gray mb-2">
               Amount *
             </label>
             <input
@@ -142,7 +142,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
           </div>
 
           <div>
-            <label htmlFor="category" className="block text-xs uppercase font-medium text-binance-gray mb-2">
+            <label htmlFor="category" className="block text-xs uppercase font-medium text-gray-600 dark:text-binance-gray mb-2">
               Category *
             </label>
             <select
@@ -163,7 +163,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
           </div>
 
           <div>
-            <label htmlFor="date" className="block text-xs uppercase font-medium text-binance-gray mb-2">
+            <label htmlFor="date" className="block text-xs uppercase font-medium text-gray-600 dark:text-binance-gray mb-2">
               Date *
             </label>
             <input
@@ -179,7 +179,7 @@ const ExpenseModal = ({ isOpen, onClose, onSubmit, expense = null, loading = fal
           </div>
 
           <div>
-            <label htmlFor="note" className="block text-xs uppercase font-medium text-binance-gray mb-2">
+            <label htmlFor="note" className="block text-xs uppercase font-medium text-gray-600 dark:text-binance-gray mb-2">
               Note
             </label>
             <textarea

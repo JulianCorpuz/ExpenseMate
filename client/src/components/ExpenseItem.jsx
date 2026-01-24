@@ -33,7 +33,7 @@ const ExpenseItem = ({ expense, onEdit, onDelete }) => {
   const isIncome = expense.type === 'income';
 
   return (
-    <div className="flex items-center justify-between p-3 sm:p-4 bg-binance-card border border-binance-border rounded hover:bg-binance-hover transition-colors">
+    <div className="flex items-center justify-between p-3 sm:p-4 bg-white dark:bg-binance-card border border-gray-200 dark:border-binance-border rounded hover:bg-gray-50 dark:hover:bg-binance-hover transition-colors">
       <div className="flex items-center gap-2 sm:gap-4 flex-1 min-w-0">
         <div className={`p-2 sm:p-3 rounded flex-shrink-0 ${
           isIncome 
@@ -44,13 +44,13 @@ const ExpenseItem = ({ expense, onEdit, onDelete }) => {
         </div>
 
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-sm sm:text-base text-white truncate">
+          <h3 className="font-semibold text-sm sm:text-base text-gray-900 dark:text-white truncate">
             {expense.category}
           </h3>
-          <p className="text-xs sm:text-sm text-binance-gray truncate">
+          <p className="text-xs sm:text-sm text-gray-500 dark:text-binance-gray truncate">
             {expense.note || 'No note'}
           </p>
-          <p className="text-xs text-binance-gray mt-0.5 sm:mt-1">
+          <p className="text-xs text-gray-500 dark:text-binance-gray mt-0.5 sm:mt-1">
             {format(new Date(expense.date), 'MMM dd, yyyy')}
           </p>
         </div>
@@ -63,7 +63,7 @@ const ExpenseItem = ({ expense, onEdit, onDelete }) => {
           }`}>
             {isIncome ? '+' : '-'}${parseFloat(expense.amount).toFixed(2)}
           </p>
-          <p className="text-xs text-binance-gray uppercase hidden xs:block">
+          <p className="text-xs text-gray-500 dark:text-binance-gray uppercase hidden xs:block">
             {expense.type}
           </p>
         </div>
